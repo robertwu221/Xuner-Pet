@@ -1,0 +1,62 @@
+name: Rebuild v7.0.0 Standard from verified Lite
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: xuner-standard-v7
+
+jobs:
+  assemble:
+    if: github.repository == 'robertwu221/Xuner-Pet' && github.ref == 'refs/heads/main'
+    runs-on: windows-latest
+    timeout-minutes: 18
+    env:
+      GH_REPO: robertwu221/Xuner-Pet
+      LITE: Xuner-Pet-v7.0.0-Lite-win-x64.zip
+      STANDARD: Xuner-Pet-v7.0.0-Standard-win-x64.zip
+      MODEL: Qwen3.5-2B-Q4_K_M.gguf
+    steps:
+      - name: Load the pinned Lite archive and reconstruction script
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $ErrorActionPreference='Stop'
+          $ProgressPreference='SilentlyContinue'
+          $api="https://api.github.com/repos/$env:GH_REPO"
+          $url="$api/releases/500290444"
+          $headers=@{Authorization="Bearer $env:GH_TOKEN"}
+          $draft=Invoke-RestMethod -Uri $url -Headers $headers
+          if (!$draft.draft -or $draft.tag_name -ne 'v7.0.0') {throw 'Expected the v7.0.0 draft'}
+          if ($draft.assets.name -contains $env:STANDARD) {throw 'An asset already exists. Nothing was overwritten.'}
+          $lite=$draft.assets | Where-Object name -eq $env:LITE
+          if ($lite.digest -ne 'sha256:b058919b4f3ed3fda4918b7b01c4027b02d7d8caed976a67ebc06b2751369944') {throw 'Check Lite first'}
+          $script=Invoke-RestMethod -Uri "$api/contents/scripts/assemble_v7.py?ref=$env:GITHUB_SHA" -Headers $headers
+          [IO.File]::WriteAllBytes((Join-Path $PWD 'assemble_v7.py'),[Convert]::FromBase64String($script.content))
+          $headers.Accept='application/octet-stream'
+          Invoke-WebRequest -Uri "$api/releases/assets/$($lite.id)" -Headers $headers -OutFile $env:LITE
+
+      - name: Fetch Q4_K_M and require the tested Standard SHA-256
+        shell: pwsh
+        run: |
+          $url="https://huggingface.co/unsloth/Qwen3.5-2B-GGUF/resolve/f6d5376be1edb4d416d56da11e5397a961aca8ae/$env:MODEL"
+          curl.exe --silent --show-error --fail --location --retry 3 --output $env:MODEL $url
+          if ($LASTEXITCODE) {throw 'Model download failed'}
+          python .\assemble_v7.py
+          if ($LASTEXITCODE) {throw 'Failed to reproduce the tested ZIP'}
+
+      - name: Add the verified ZIP to the draft only
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $expected='b123e70809970a28b10564fc8913d7b5c58e3dd008b83a44decd4ab1814dbf4d'
+          if ((Get-FileHash -LiteralPath $env:STANDARD).Hash -ne $expected) {throw 'Unexpected Standard digest'}
+          $ProgressPreference='SilentlyContinue'
+          $headers=@{Authorization="Bearer $env:GH_TOKEN"}
+          $url="https://uploads.github.com/repos/$env:GH_REPO/releases/500290444/assets?name=$env:STANDARD"
+          $result=Invoke-RestMethod -Uri $url -Method Post -Headers $headers -InFile $env:STANDARD -ContentType 'application/zip' -MaximumRedirection 0
+          if ($result.digest -ne "sha256:$expected") {throw 'Remote digest mismatch'}
+          $result | Select-Object name,size,digest
