@@ -1,0 +1,202 @@
+{
+  "本地对话/qwen2.5-1.5b-instruct-q4_k_m.gguf": {
+    "bytes": 1117320736,
+    "sha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e"
+  },
+  "本地对话/Qwen3.5-2B-Q4_K_M.gguf": {
+    "bytes": 1280835840,
+    "sha256": "aaf42c8b7c3cab2bf3d69c355048d4a0ee9973d48f16c731c0520ee914699223"
+  },
+  "本地对话/Qwen3.5-4B-Q4_K_M.gguf": {
+    "bytes": 2740937888,
+    "sha256": "00fe7986ff5f6b463e62455821146049db6f9313603938a70800d1fb69ef11a4"
+  },
+  "本地对话/runtime/ggml-base.dll": {
+    "bytes": 889344,
+    "sha256": "71ece3f497486a5cd3c08893039b0ae44a8eae3833c157b7ef55e475ba3892c1"
+  },
+  "本地对话/runtime/ggml-cpu-alderlake.dll": {
+    "bytes": 1544192,
+    "sha256": "3bcf7f7d7f01101e189cbb5758fc33ac9e0f3241d6f9134c1ee792b47077cf90"
+  },
+  "本地对话/runtime/ggml-cpu-cannonlake.dll": {
+    "bytes": 1781760,
+    "sha256": "f9fb5c4033e0655cf11586cba2d3d0100592260e96fcb7351b20ac14fa837537"
+  },
+  "本地对话/runtime/ggml-cpu-cascadelake.dll": {
+    "bytes": 1751552,
+    "sha256": "cbf18d2dd1f2a394c1351ae9ecaeb2b0ccf62592c7120d94b697acd9104b5c64"
+  },
+  "本地对话/runtime/ggml-cpu-cooperlake.dll": {
+    "bytes": 1760256,
+    "sha256": "f8e5d7440010aa6ebe6d0d0fcee4e3c0b53d6c395ce1c6c25227fff769a893fd"
+  },
+  "本地对话/runtime/ggml-cpu-haswell.dll": {
+    "bytes": 1551872,
+    "sha256": "f172cffa8600ade4d46d8c0ea403c5f3159b48d589202cfb058a6befd2355c77"
+  },
+  "本地对话/runtime/ggml-cpu-icelake.dll": {
+    "bytes": 1760256,
+    "sha256": "cdad66b5ed5ad8ad16e63f5a77eda192029dac2b1e9808e0810aba174531aadb"
+  },
+  "本地对话/runtime/ggml-cpu-ivybridge.dll": {
+    "bytes": 1418240,
+    "sha256": "2192762a2ddf644c67635d2916422be1488a19d84e6de20bc9b142e59d3aeb90"
+  },
+  "本地对话/runtime/ggml-cpu-piledriver.dll": {
+    "bytes": 1413120,
+    "sha256": "10c72c810179201b4a6f801a37593f724580f833cde7be6c827bd50df1edb479"
+  },
+  "本地对话/runtime/ggml-cpu-sandybridge.dll": {
+    "bytes": 1390080,
+    "sha256": "7fd77da17d81509ede9978177f95d8590e3157bb9d2fb00ae7f71b38a3614ec0"
+  },
+  "本地对话/runtime/ggml-cpu-sapphirerapids.dll": {
+    "bytes": 2038784,
+    "sha256": "0c736ece3cd7d1c9b53d41a0caa2d8beee5d6ab927582585e3439f1a5caa6c3c"
+  },
+  "本地对话/runtime/ggml-cpu-skylakex.dll": {
+    "bytes": 1773056,
+    "sha256": "d71160cdb034b017c238b352cbbbbe6750d7a9358245183e608ff55df2c843e5"
+  },
+  "本地对话/runtime/ggml-cpu-sse42.dll": {
+    "bytes": 1012736,
+    "sha256": "4b80a936290ef3a493569c122ae7b0751cb56fd721640c9d70592a9f83a771d8"
+  },
+  "本地对话/runtime/ggml-cpu-x64.dll": {
+    "bytes": 1000448,
+    "sha256": "d23cd00a3fe8eed14f99b91a73187f2d1e900d0ddfb8673780159d14e223d416"
+  },
+  "本地对话/runtime/ggml-cpu-zen4.dll": {
+    "bytes": 1769472,
+    "sha256": "e72f464e72aa0f2ceb876bbc33efab741e7de67a62c02fb94160cac5653f5eaf"
+  },
+  "本地对话/runtime/ggml.dll": {
+    "bytes": 78848,
+    "sha256": "7e929a23a5c800668d81862aad853286cf23c828651bf8adfef38567c85fd3d7"
+  },
+  "本地对话/runtime/libomp.dll": {
+    "bytes": 856064,
+    "sha256": "1e4222f195d84e7355109d778e751dfe3c085e42c947f7fe3d7853181329dd40"
+  },
+  "本地对话/runtime/LICENSE-LLVM-OpenMP": {
+    "bytes": 19741,
+    "sha256": "fdad1758a9e1f9d5a81e18879b3406772115edc92c24bfa36b70c654f325e8e4"
+  },
+  "本地对话/runtime/llama-common.dll": {
+    "bytes": 8876032,
+    "sha256": "953a9c36db72f4edc162a728ef9cb9b02da7d85bbb0d1b0eaeb031a552361ebb"
+  },
+  "本地对话/runtime/llama-server-impl.dll": {
+    "bytes": 10365440,
+    "sha256": "31923b72b5b436294df62dc2804ece4bbffc30228166bc0cad6b9e3f63b6703c"
+  },
+  "本地对话/runtime/llama-server.exe": {
+    "bytes": 10240,
+    "sha256": "489ac235aecb3e3778bc2d42dec27d9eb06079cffbd9471a3d20dc97dd68fae2"
+  },
+  "本地对话/runtime/llama.dll": {
+    "bytes": 4456960,
+    "sha256": "626c7a7d36af55e49eafafa7027006d3acce3514330be559d9c49376d7251d8e"
+  },
+  "本地对话/runtime/mtmd.dll": {
+    "bytes": 3492352,
+    "sha256": "987ae9aba8773228d4c0043a60f0ffff833693fc9e2c0fd6268f4f2058119ca2"
+  },
+  "本地对话/vulkan/ggml-base.dll": {
+    "bytes": 889344,
+    "sha256": "71ece3f497486a5cd3c08893039b0ae44a8eae3833c157b7ef55e475ba3892c1"
+  },
+  "本地对话/vulkan/ggml-cpu-alderlake.dll": {
+    "bytes": 1544192,
+    "sha256": "3bcf7f7d7f01101e189cbb5758fc33ac9e0f3241d6f9134c1ee792b47077cf90"
+  },
+  "本地对话/vulkan/ggml-cpu-cannonlake.dll": {
+    "bytes": 1781760,
+    "sha256": "f9fb5c4033e0655cf11586cba2d3d0100592260e96fcb7351b20ac14fa837537"
+  },
+  "本地对话/vulkan/ggml-cpu-cascadelake.dll": {
+    "bytes": 1751552,
+    "sha256": "cbf18d2dd1f2a394c1351ae9ecaeb2b0ccf62592c7120d94b697acd9104b5c64"
+  },
+  "本地对话/vulkan/ggml-cpu-cooperlake.dll": {
+    "bytes": 1760256,
+    "sha256": "f8e5d7440010aa6ebe6d0d0fcee4e3c0b53d6c395ce1c6c25227fff769a893fd"
+  },
+  "本地对话/vulkan/ggml-cpu-haswell.dll": {
+    "bytes": 1551872,
+    "sha256": "f172cffa8600ade4d46d8c0ea403c5f3159b48d589202cfb058a6befd2355c77"
+  },
+  "本地对话/vulkan/ggml-cpu-icelake.dll": {
+    "bytes": 1760256,
+    "sha256": "cdad66b5ed5ad8ad16e63f5a77eda192029dac2b1e9808e0810aba174531aadb"
+  },
+  "本地对话/vulkan/ggml-cpu-ivybridge.dll": {
+    "bytes": 1418240,
+    "sha256": "2192762a2ddf644c67635d2916422be1488a19d84e6de20bc9b142e59d3aeb90"
+  },
+  "本地对话/vulkan/ggml-cpu-piledriver.dll": {
+    "bytes": 1413120,
+    "sha256": "10c72c810179201b4a6f801a37593f724580f833cde7be6c827bd50df1edb479"
+  },
+  "本地对话/vulkan/ggml-cpu-sandybridge.dll": {
+    "bytes": 1390080,
+    "sha256": "7fd77da17d81509ede9978177f95d8590e3157bb9d2fb00ae7f71b38a3614ec0"
+  },
+  "本地对话/vulkan/ggml-cpu-sapphirerapids.dll": {
+    "bytes": 2038784,
+    "sha256": "0c736ece3cd7d1c9b53d41a0caa2d8beee5d6ab927582585e3439f1a5caa6c3c"
+  },
+  "本地对话/vulkan/ggml-cpu-skylakex.dll": {
+    "bytes": 1773056,
+    "sha256": "d71160cdb034b017c238b352cbbbbe6750d7a9358245183e608ff55df2c843e5"
+  },
+  "本地对话/vulkan/ggml-cpu-sse42.dll": {
+    "bytes": 1012736,
+    "sha256": "4b80a936290ef3a493569c122ae7b0751cb56fd721640c9d70592a9f83a771d8"
+  },
+  "本地对话/vulkan/ggml-cpu-x64.dll": {
+    "bytes": 1000448,
+    "sha256": "d23cd00a3fe8eed14f99b91a73187f2d1e900d0ddfb8673780159d14e223d416"
+  },
+  "本地对话/vulkan/ggml-cpu-zen4.dll": {
+    "bytes": 1769472,
+    "sha256": "e72f464e72aa0f2ceb876bbc33efab741e7de67a62c02fb94160cac5653f5eaf"
+  },
+  "本地对话/vulkan/ggml-vulkan.dll": {
+    "bytes": 7783936,
+    "sha256": "9eed4cc83f20c1d04f8085b8a2fb0aa6f33ab3eec24de43b8a4f1efbacbdc3fd"
+  },
+  "本地对话/vulkan/ggml.dll": {
+    "bytes": 78848,
+    "sha256": "7e929a23a5c800668d81862aad853286cf23c828651bf8adfef38567c85fd3d7"
+  },
+  "本地对话/vulkan/libomp.dll": {
+    "bytes": 856064,
+    "sha256": "1e4222f195d84e7355109d778e751dfe3c085e42c947f7fe3d7853181329dd40"
+  },
+  "本地对话/vulkan/LICENSE-LLVM-OpenMP": {
+    "bytes": 19741,
+    "sha256": "fdad1758a9e1f9d5a81e18879b3406772115edc92c24bfa36b70c654f325e8e4"
+  },
+  "本地对话/vulkan/llama-common.dll": {
+    "bytes": 8876032,
+    "sha256": "953a9c36db72f4edc162a728ef9cb9b02da7d85bbb0d1b0eaeb031a552361ebb"
+  },
+  "本地对话/vulkan/llama-server-impl.dll": {
+    "bytes": 10365440,
+    "sha256": "31923b72b5b436294df62dc2804ece4bbffc30228166bc0cad6b9e3f63b6703c"
+  },
+  "本地对话/vulkan/llama-server.exe": {
+    "bytes": 10240,
+    "sha256": "489ac235aecb3e3778bc2d42dec27d9eb06079cffbd9471a3d20dc97dd68fae2"
+  },
+  "本地对话/vulkan/llama.dll": {
+    "bytes": 4456960,
+    "sha256": "626c7a7d36af55e49eafafa7027006d3acce3514330be559d9c49376d7251d8e"
+  },
+  "本地对话/vulkan/mtmd.dll": {
+    "bytes": 3492352,
+    "sha256": "987ae9aba8773228d4c0043a60f0ffff833693fc9e2c0fd6268f4f2058119ca2"
+  }
+}
