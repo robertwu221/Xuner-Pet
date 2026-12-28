@@ -62,6 +62,7 @@ sealed partial class Night {
         ValidateImport(dir,Path.Combine(sample,Keepsake.FileName(7)));
         ValidateVoice(d);ValidateWords();VoiceTest(d,dir);
         log.Add("V6 合成存档迁移及原件不变、V7 再读、设置持久化、160 条语音试听、波形数据、80 组语音动作、情境防连播、状态直答和台词清理通过。");
+        CheckConnections(d,dir,log);
         var config=d.Config;
         bool gpu=Environment.GetEnvironmentVariable("XUNER_TEST_GPU")=="1";
         d.Book.Extras.Style[1]=2;

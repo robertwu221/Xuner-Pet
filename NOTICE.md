@@ -11,7 +11,7 @@
 
 ## 随附组件
 
-两种 Windows 下载包都包含 llama.cpp 的 CPU、Vulkan 运行组件及所需的 OpenMP 库。Standard 另含未经修改的 Qwen3.5-2B Q4_K_M 权重。Lite 不含权重。额外模型仅在用户选择下载或本地导入时安装。
+两种 Windows 下载包都包含 llama.cpp 的 CPU、Vulkan 运行组件及所需的 OpenMP 库。Standard 另含未经修改的 Qwen3.5-2B Q4_K_M 权重。Lite 不含权重。另外两个预设模型仅在用户选择下载或本地导入时安装。自选 GGUF 直接读取用户指定的文件，兼容接口连接用户配置的服务。用户自备的模型和第三方服务分别适用其自身许可和使用条款。
 
 | 组件 | 来源与许可 |
 | --- | --- |

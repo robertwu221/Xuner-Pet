@@ -7,7 +7,7 @@ from zipfile import ZipFile, ZIP_DEFLATED, ZIP_STORED
 
 ROOT = Path(__file__).resolve().parents[1]
 APP = "梵醺儿桌宠V7.exe"
-NAME = "Xuner-Pet-v7.0.0"
+NAME = "Xuner-Pet-v7.1.0"
 MODEL = "本地对话/Qwen3.5-2B-Q4_K_M.gguf"
 COMPONENTS = json.loads((ROOT / "scripts/components.json").read_text("utf-8"))
 BASE = [APP, "README.txt", "使用说明.txt", "NOTICE.md", "LICENSE",

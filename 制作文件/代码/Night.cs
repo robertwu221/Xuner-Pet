@@ -27,10 +27,25 @@ sealed partial class Duo {
 sealed partial class Night:Deck {
     readonly Brain brain;
     readonly TextBox edit=new TextBox();
-    readonly List<string>[] conversations={new List<string>(),new List<string>()};
-    readonly string[] drafts={"",""};
-    readonly int[] cues={0,0};
-    readonly List<int>[] voiceHistory={new List<int>(),new List<int>()};
+    sealed class ChatLog {
+        public readonly List<string>[] Conversations={new List<string>(),new List<string>()};
+        public readonly string[] Drafts={"",""};
+        public readonly int[] Cues={0,0};
+        public readonly List<int>[] Sounds={new List<int>(),new List<int>()};
+    }
+    // Local messages and drafts never enter an API request after a switch.
+    readonly ChatLog localLog=new ChatLog();
+    ChatLog log;
+    List<string>[] conversations{get{return log.Conversations;}}
+    string[] drafts{get{return log.Drafts;}}
+    int[] cues{get{return log.Cues;}}
+    List<int>[] voiceHistory{get{return log.Sounds;}}
+    void SwitchLog(bool wasApi){
+        if(!wasApi&&!host.Config.IsApi)return;
+        drafts[index]=edit.Text;
+        log=host.Config.IsApi?new ChatLog():localLog;
+        previous=0;edit.Text=drafts[index];
+    }
     int CurrentCue(){
         var h=voiceHistory[index];return previous<h.Count?h[h.Count-previous-1]:cues[index];
     }
@@ -45,7 +60,7 @@ sealed partial class Night:Deck {
     List<string> history{get{return conversations[index];}}
     Companion lead{get{return plot.Stage==0?who:plot.Pixel?host.px:host.soft;}}
     public Night(Duo app):base(app,"梵·醺儿   /   夜话"){
-        brain=new Brain(app.Config);
+        brain=new Brain(app.Config);log=app.Config.IsApi?new ChatLog():localLog;
         edit.BorderStyle=BorderStyle.None;edit.BackColor=cream;edit.ForeColor=ink;
         edit.MaxLength=96;edit.Multiline=false;edit.ShortcutsEnabled=true;edit.AccessibleName="对醺儿说句话";
         edit.KeyDown+=delegate(object sender,KeyEventArgs e){if(e.KeyCode==Keys.Enter){e.SuppressKeyPress=true;Send();}};
@@ -89,7 +104,7 @@ sealed partial class Night:Deck {
         }
     }
     protected override void Body(Graphics g){
-        Header(g,listen?"日语试听":models?"模型与资源":story?"存档里的门":"醺儿的夜话",listen?"两种音色   /   160 句":models?"V7   /   "+host.Config.Title:story?"解锁结局   "+plot.Collected+" / 5":busy?"她正在想…":!brain.Installed?"尚未启用聊天":host.Config.Title+"  ·  "+(brain.Loaded?(brain.UsingGpu?"显卡":"CPU"):"待命"));
+        Header(g,listen?"日语试听":models?"模型与资源":story?"存档里的门":"醺儿的夜话",listen?"两种音色   /   160 句":models?"V7.1   /   "+host.Config.Title:story?"解锁结局   "+plot.Collected+" / 5":busy?"她正在想…":!brain.Installed?"尚未启用聊天":host.Config.IsApi?(host.Config.Service.Local?"兼容接口  ·  本机":"兼容接口  ·  外部"):host.Config.Title+"  ·  "+(brain.Loaded?(brain.UsingGpu?"显卡":"CPU"):"待命"));
         ButtonAt(g,0,"自由聊天",!story&&!models&&!listen);ButtonAt(g,1,"分支剧情",story&&!models);
         ButtonAt(g,20,"模型设置",models);ButtonAt(g,2,host.Book.Extras.Voice?"日语语音  开":"日语语音  关",false,13);
         if(listen)PaintVoice(g);else if(models)PaintModels(g);else if(story)PaintStory(g);else PaintChat(g);
@@ -105,10 +120,12 @@ sealed partial class Night:Deck {
         TextAt(g,who.Stats.Stage,252,125,94,39,14,pink,true,1);ButtonAt(g,12,"清空对话",false,13);
         int count=history.Count,slot=count-previous*2;
         string q=busy?edit.Text:slot>=2?history[slot-2]:"";
-        string a=busy?(brain.Ready?"我在想你刚才说的话……":"正在本地加载模型，首次打开可能要等一会儿。"):slot>=2?history[slot-1]:who.Pixel?"存档里的我也醒着。今天想先跟谁说晚安？":"欢迎回来。要聊聊今天的事，还是听我藏起来的秘密？";
-        if(!brain.Installed)a=File.Exists(ChatSettings.Server(false))?
-            "想和我聊天？点「模型设置」，选一档下载或导入。推荐 2B。换装、养成和剧情随时都能玩。":
-            "自由聊天还需要推理组件。请完整解压发行包，或按项目说明安装组件。";
+        string a=busy?(host.Config.IsApi?"正在等接口回复……":brain.Ready?"我在想你刚才说的话……":"正在本地加载模型，首次打开可能要等一会儿。"):slot>=2?history[slot-1]:who.Pixel?"存档里的我也醒着。今天想先跟谁说晚安？":"欢迎回来。要聊聊今天的事，还是听我藏起来的秘密？";
+        if(!brain.Installed)a=host.Config.IsApi?"无法读取接口配置，请在「模型设置」中重新填写。":
+            host.Config.IsCustom?"请选择可用的 GGUF 文件，并确认本机推理组件已安装。":
+            File.Exists(ChatSettings.Server(false))?
+            "点「模型设置」试试标准 2B。也能选择本机 GGUF，或连接你已经在用的模型服务。":
+            "本机模型需要推理组件，请完整解压发行包。也可到「模型设置」连接兼容接口。";
         else if(problem.Length>0)a=problem;
         int cue=CurrentCue();
         Box(g,blush,18,180,432,66,14,blush,0);
@@ -123,7 +140,9 @@ sealed partial class Night:Deck {
         ButtonAt(g,16,"重听这一句",false,13);ButtonAt(g,17,"陪我一会儿",false,13);
         Box(g,cream,18,472,330,49,12,pink,1.4f);
         ButtonAt(g,13,busy?"稍等":brain.Installed?"发送":"去设置",!busy,15);
-        Footer(g,busy?"正在本机生成   ·   "+host.Config.Title+"   /   "+(brain.Fallback?"显卡不可用，已转 CPU":host.Config.Game?"游戏模式":host.Config.Accelerate?"显卡":"CPU"):
+        Footer(g,host.Config.IsApi&&host.Config.Service!=null?
+          (host.Config.Service.Local?"本机接口   ·   ":"外部接口   ·   ")+host.Config.Service.Address.Authority:
+          busy?"正在本机生成   ·   "+host.Config.Title+"   /   "+(brain.Fallback?"显卡不可用，已转 CPU":host.Config.Game?"游戏模式":host.Config.Accelerate?"显卡":"CPU"):
           (host.Book.Extras.Voice?"日语短句   ·   "+VoiceBox.Zh[cue]:"对话只在本次夜话中保留，每只各记最近四轮。"));
     }
     void PaintStory(Graphics g){
@@ -214,7 +233,9 @@ sealed partial class Night:Deck {
         var started=System.Diagnostics.Stopwatch.StartNew();
         Task.Run(delegate{
             string answer=null;string failure="";
-            try{answer=direct??brain.Chat(persona,mem,question);}catch(Exception ex){failure=ex.GetType().Name+" "+ex.Message;brain.Unload();}
+            try{answer=direct??brain.Chat(persona,mem,question);}
+            catch(ServiceError ex){failure=ex.Message;}
+            catch(Exception ex){failure=host.Config.IsApi?"接口暂时无法使用。":ex.GetType().Name+" "+ex.Message;brain.Unload();}
             long ms=started.ElapsedMilliseconds;
             if(shutdown)return;
             try{BeginInvoke(new Action(delegate{
@@ -222,8 +243,9 @@ sealed partial class Night:Deck {
                 busy=false;edit.ReadOnly=false;activity=host.Time;
                 int ix=p.Pixel?1:0;
                 if(answer==null){
-                    problem=host.Testing&&failure.Length>0?failure:"本地模型暂时没有答复。请在「模型设置」切换到 CPU 或其他档位，再重发一次。";
-                    message="启动或生成失败，请检查模型与运行库。";
+                    problem=host.Config.IsApi?failure:host.Testing&&failure.Length>0?failure:
+                        host.Config.IsCustom?"加载或生成失败。请确认 GGUF 与运行库兼容，或降低上下文长度后重试。":"本地模型暂时没有答复。请在「模型设置」切换到 CPU 或其他档位，再重发一次。";
+                    message=host.Config.IsApi?"连接失败，请检查接口配置。":"启动或生成失败，请检查模型与运行库。";
                 }else{
                     var h=conversations[ix];h.Add(question);h.Add(answer);
                     if(h.Count>8)h.RemoveRange(0,2);

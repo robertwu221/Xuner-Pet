@@ -1,16 +1,16 @@
-"""Reproduce the v7.0.0 Standard asset from the tested Lite ZIP and the pinned GGUF."""
+"""Reproduce the v7.1.0 Standard asset from the tested Lite ZIP and the pinned GGUF."""
 import argparse
 from hashlib import file_digest
 from pathlib import Path
 from zipfile import ZipFile, ZipInfo
 
-LITE = 'Xuner-Pet-v7.0.0-Lite-win-x64.zip'
-STANDARD = 'Xuner-Pet-v7.0.0-Standard-win-x64.zip'
+LITE = 'Xuner-Pet-v7.1.0-Lite-win-x64.zip'
+STANDARD = 'Xuner-Pet-v7.1.0-Standard-win-x64.zip'
 MODEL = 'Qwen3.5-2B-Q4_K_M.gguf'
 EXPECTED = {
-    LITE: 'b058919b4f3ed3fda4918b7b01c4027b02d7d8caed976a67ebc06b2751369944',
+    LITE: 'aeb4f4e7af1bbbd46dc943ca4a94c91ef19ae1e90071a9bb9c508bd51c16c801',
     MODEL: 'aaf42c8b7c3cab2bf3d69c355048d4a0ee9973d48f16c731c0520ee914699223',
-    STANDARD: 'b123e70809970a28b10564fc8913d7b5c58e3dd008b83a44decd4ab1814dbf4d'
+    STANDARD: 'e215cd64096659fc91d9a720d42d8f1ed2106aced4c988945be321669f9e4df4'
 }
 
 

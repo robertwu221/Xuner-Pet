@@ -13,6 +13,7 @@ using System.Web.Script.Serialization;
 // Only this private, short-lived worker is started, and only on the first message.
 sealed class Brain : IDisposable {
     readonly ChatSettings settings;
+    readonly CancellationTokenSource stop=new CancellationTokenSource();
     volatile bool gpu;
     volatile bool fallback;
     volatile bool ready;
@@ -56,8 +57,9 @@ sealed class Brain : IDisposable {
             try{socket.Start();port=((IPEndPoint)socket.LocalEndpoint).Port;}finally{socket.Stop();}
             secret=Guid.NewGuid().ToString("N");url="http://127.0.0.1:"+port;
             int threads=settings.Threads;
+            string path=settings.IsCustom?ChatSettings.CheckGguf(settings.Gguf,settings.Context):settings.ModelPath;
             string arguments="--offline --no-webui --no-mmproj --cache-ram 0 --no-cache-prompt --no-warmup --jinja --reasoning off --chat-template-kwargs \"{\\\"enable_thinking\\\":false}\" --host 127.0.0.1 --port "+port+" --api-key "+secret+
-              " -c 3072 -np 1 "+(useGpu?"--device Vulkan0 -ngl 99":"-ngl 0")+" -t "+threads+" -tb "+threads+" -m \""+Path.Combine("..",ChatSettings.Weights[settings.Index])+"\"";
+               " -c "+settings.ContextSize+" -np 1 "+(useGpu?"--device Vulkan0 -ngl 99":"-ngl 0")+" -t "+threads+" -tb "+threads+" -m \""+path+"\"";
             var start=new ProcessStartInfo{
                 FileName=exe,WorkingDirectory=folder,Arguments=arguments,CreateNoWindow=true,WindowStyle=ProcessWindowStyle.Hidden,
                 UseShellExecute=false,RedirectStandardError=true,RedirectStandardOutput=true
@@ -86,7 +88,11 @@ sealed class Brain : IDisposable {
         process.Dispose();process=null;
     }
     public void Unload(){lock(gate){StopLocked();fallback=false;}}
-    public void Dispose(){lock(gate){closed=true;StopLocked();}}
+    public void Dispose(){
+        lock(gate){if(closed)return;closed=true;StopLocked();}
+        stop.Cancel();
+        stop.Dispose();
+    }
     string Send(string tail,string payload,int timeout){
         if(closed||!Loaded)throw new IOException("本地模型进程未启动");
         var h=(HttpWebRequest)WebRequest.Create(url+tail);
@@ -104,6 +110,14 @@ sealed class Brain : IDisposable {
         finally{h.Abort();}
     }
     public string Chat(string system,List<string> turns,string question){
+        if(closed)throw new ObjectDisposedException("Brain");
+        if(settings.IsApi){
+            // No implicit fallback and no ownership of the configured service.
+            var service=settings.Service;
+            if(service==null)throw new ServiceError("请在模型设置中重新配置接口。");
+            var raw=CompatibleChat.Complete(service,system,turns,question,stop.Token,false);
+            return Dialogue.CleanReply(raw,question,system);
+        }
         bool prefer=settings.Accelerate&&!fallback;
         try{return Generate(system,turns,question,prefer);}
         catch(Exception){

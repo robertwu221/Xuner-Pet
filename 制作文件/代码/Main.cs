@@ -13,7 +13,7 @@ using System.Windows.Forms;
 [assembly: AssemblyTitle("梵·醺儿 双款桌宠 V7")]
 [assembly: AssemblyProduct("梵·醺儿")]
 [assembly: AssemblyDescription("《酒鬼女神的酒诡》非官方同人桌宠 · Q 版 / 像素版")]
-[assembly: AssemblyVersion("7.0.0.0")]
+[assembly: AssemblyVersion("7.1.0.0")]
 static class Program {
     [STAThread]
     static int Main(string[] args) {
@@ -265,6 +265,8 @@ static class Program {
             demo.px.Stroke(new Point(1590,700),demo.Time+1800);
             Assert(demo.Book.TotalP==1&&demo.px.Current==Scene.Pat,"head rub");
             demo.soft.StopAction();
+            // Let the smoothed gaze settle regardless of the real cursor position at test start.
+            for(int i=0;i<6;i++)demo.soft.Compose(demo.Time,new Point(100,250),false);
             var gaze1=demo.soft.Compose(demo.Time,new Point(100,250),false);
             var gaze2=demo.soft.Compose(demo.Time,new Point(2250,1100),false);
             Assert(gaze1.Look&&gaze1.EyeX<0&&gaze2.EyeX>gaze1.EyeX,"gaze");

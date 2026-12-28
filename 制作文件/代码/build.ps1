@@ -7,7 +7,7 @@ $null=[IO.Directory]::CreateDirectory($Work)
 $csc=Join-Path $env:WINDIR 'Microsoft.NET\Framework64\v4.0.30319\csc.exe'
 if(-not (Test-Path -LiteralPath $csc)){throw "未找到 .NET Framework 编译器 $csc"}
 $bin=Join-Path $proj '梵醺儿桌宠V7.exe'
-$opt=@('/nologo','/warnaserror+','/utf8output','/codepage:65001','/target:winexe','/platform:x64','/optimize+','/reference:System.Web.Extensions.dll','/reference:System.Drawing.dll','/reference:System.Windows.Forms.dll',('/out:"'+$bin+'"'),('/win32icon:"'+(Join-Path $dev 'pet.ico')+'"'))
+$opt=@('/nologo','/warnaserror+','/utf8output','/codepage:65001','/target:winexe','/platform:x64','/optimize+','/reference:System.Web.Extensions.dll','/reference:System.Security.dll','/reference:System.Drawing.dll','/reference:System.Windows.Forms.dll',('/out:"'+$bin+'"'),('/win32icon:"'+(Join-Path $dev 'pet.ico')+'"'))
 $flight=Get-Content -LiteralPath (Join-Path $dev 'Flight.cs') -Raw -Encoding UTF8
 $names=([regex]::Match($flight,'Names=\{([^}]+)\}').Groups[1].Value -split ',')|ForEach-Object {$_.Trim().Trim('"')}
 $nVoice=(Get-Content -LiteralPath (Join-Path (Split-Path -Parent $dev) '日语对白.json') -Raw -Encoding UTF8 |ConvertFrom-Json).Count
